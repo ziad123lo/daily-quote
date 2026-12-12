@@ -1,7 +1,7 @@
 // ---------- Moods: each quote gets one, and the whole page recolors ----------
 // Edit colors or add your own. bg = base, a/b/c = glow colors, ink = text.
 const MOODS = [
-  { name: "dusk",      bg: "#1a1035", a: "#ff5f8f", b: "#6a4cff", c: "#ffa86b", ink: "#fff4ec" },
+  { name: "midnight-aurora", bg: "#0B1929",  a: "#00E5C3", b: "#7B61FF", c: "#FFB86B", ink: "#EAF6FF" },
   { name: "lagoon",    bg: "#07202b", a: "#2ee6c5", b: "#2a7bff", c: "#9be15d", ink: "#effffb" },
   { name: "peach fizz", bg: "#2b1020", a: "#ff8a6b", b: "#ff4f9a", c: "#ffd36b", ink: "#fff3ee" },
   { name: "orchid",    bg: "#1c0f2b", a: "#d36bff", b: "#ff6bd0", c: "#6bb5ff", ink: "#fbf1ff" },

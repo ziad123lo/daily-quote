@@ -13,8 +13,7 @@
   --b: #6a4cff;
   --c: #ffa86b;
   --ink: #fff4ec;
-
-  --font-quote: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-quote:  "Playfair Display", "Helvetica Neue", sans-serif;
   --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   transition: --bg 1.4s ease, --a 1.4s ease, --b 1.4s ease, --c 1.4s ease, --ink 1.4s ease;
@@ -38,8 +37,8 @@ body {
   width: 60vmax; height: 60vmax;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: .55;
-  animation: drift 28s ease-in-out infinite alternate;
+  opacity: .50;
+  animation: drift 5s ease-in-out infinite alternate;
 }
 .glow i:nth-child(1) { background: var(--a); top: -25vmax; left: -15vmax; }
 .glow i:nth-child(2) { background: var(--b); bottom: -30vmax; right: -20vmax; animation-duration: 34s; }
@@ -69,7 +68,7 @@ main {
 }
 
 header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-.mark { font-family: var(--font-quote); font-weight: 700; font-size: 1.1rem; letter-spacing: -.01em; }
+.mark { font-family: var(--font-quote); font-weight: 900; font-size: 1.1rem; letter-spacing: -.01em; }
 .date { margin: 0; font-size: .95rem; opacity: .85; }
 .mood {
   margin-left: .5rem; padding: .15rem .7rem;
@@ -87,16 +86,16 @@ header { display: flex; justify-content: space-between; align-items: baseline; g
 
 blockquote {
   margin: 0;
-  max-width: 24ch;
+  max-width: 36ch;
   font-family: var(--font-quote);
   font-weight: 700;
-  font-size: clamp(2.1rem, 7vw, 5.4rem);
+  font-size: clamp(2.1rem, 7vw, 6rem);
   line-height: 1.04;
   letter-spacing: -.03em;
   text-wrap: balance;
 }
 /* long quotes get a smaller size automatically (see script.js) */
-blockquote.long { font-size: clamp(1.7rem, 5vw, 3.6rem); max-width: 30ch; }
+blockquote.long { font-size: clamp(1.7rem, 5vw, 3.6rem); max-width: 36ch; }
 
 figcaption {
   margin-top: 1.4rem;
