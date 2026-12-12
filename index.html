@@ -17,7 +17,7 @@
   <main>
     <header>
       <span class="mark">Today's Said</span>
-      <p class="date"><span id="date"></span> <span id="mood" class="mood"></span></p>
+      <p class="date"><span id="date"></span>
     </header>
 
     <figure class="quote" id="quote-box">
@@ -26,13 +26,12 @@
     </figure>
 
     <nav class="controls" aria-label="Quote controls">
-      <button id="prev" class="ghost" aria-label="Previous day">Yesterday</button>
-      <button id="next" class="ghost" aria-label="Next day">Tomorrow</button>
-      <button id="random" class="solid">Another vibe</button>
+      <p id="countdown" class="countdown"></p>
+      <button id="share" class="ghost">Share</button>
       <button id="copy" class="ghost" aria-live="polite">Copy quote</button>
+      <a class="ghost" href="archive.html">Past quotes</a>
     </nav>
 
-    <footer>Made at Hack Club's Vibes Workshop</footer>
   </main>
 
   <!-- quotes.js = your quotes, script.js = the logic -->

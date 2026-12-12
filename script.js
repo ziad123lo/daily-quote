@@ -12,7 +12,7 @@ const MOODS = [
 // ---------- Elements ----------
 const $ = (id) => document.getElementById(id);
 const box = $("quote-box"), quoteEl = $("quote"), authorEl = $("author");
-const dateEl = $("date"), moodEl = $("mood"), copyBtn = $("copy");
+const dateEl = $("date"), copyBtn = $("copy");
 
 // ---------- State ----------
 const DAY_MS = 86400000;
@@ -42,7 +42,6 @@ function applyMood(mood) {
   root.setProperty("--b", mood.b);
   root.setProperty("--c", mood.c);
   root.setProperty("--ink", mood.ink);
-  moodEl.textContent = mood.name;
 }
 
 function render() {
@@ -67,13 +66,20 @@ function change(update) {
 }
 
 // ---------- Buttons ----------
-$("prev").addEventListener("click", () => change(() => { randomPick = null; offset -= 1; }));
-$("next").addEventListener("click", () => change(() => { randomPick = null; offset += 1; }));
-$("random").addEventListener("click", () => change(() => {
-  let n;
-  do { n = Math.floor(Math.random() * QUOTES.length); } while (n === currentIndex() && QUOTES.length > 1);
-  randomPick = n;
-}));
+document.getElementById("share").addEventListener("click", () => {
+  let quote = QUOTES[currentIndex()];
+  let text = `"${quote[0]}" — ${quote[1]}`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "Today's Said",
+      text: text,
+      url: window.location.href
+    }).catch(() => {});
+  } else {
+    alert("Sharing not supported on this browser");
+  }
+});
 
 copyBtn.addEventListener("click", async () => {
   const [text, author] = QUOTES[currentIndex()];
@@ -85,10 +91,21 @@ copyBtn.addEventListener("click", async () => {
   }
 });
 
-// Arrow keys browse days, space/enter is handled by the focused button.
-document.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") $("prev").click();
-  if (e.key === "ArrowRight") $("next").click();
-});
+let shownDay = dayNumber(new Date());
+function tick() {
+  let now = new Date();
+  if (dayNumber(now) != shownDay) {
+    shownDay = dayNumber(now);
+    render();
+  }
+  let tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  let seconds = Math.floor((tomorrow - now) / 1000);
+  let hours = String(Math.floor(seconds / 3600)).padStart(2, "0");
+  let minutes = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+  let secs = String(seconds % 60).padStart(2, "0");
+  $("countdown").textContent = `Next quote in ${hours}:${minutes}:${secs}`;
+}
 
 render();
+tick();
+setInterval(tick, 1000);

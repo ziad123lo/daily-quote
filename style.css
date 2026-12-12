@@ -129,3 +129,37 @@ footer { font-size: .85rem; opacity: .7; }
   .glow i { animation: none; }
   :root, .quote { transition: none; }
 }
+
+.countdown {
+  margin-right: auto;
+  align-self: center;
+  opacity: 0.9;
+}
+
+@media screen and (max-width: 520px) {
+  .countdown {
+    width: 100%;
+  }
+}
+a.ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  font: 600 0.95rem/1 var(--font-ui);
+  padding: 14px 20px;
+  border-radius: 50px;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+a.mark {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 520px) {
+  .controls a.ghost {
+    flex: 1 1 45%;
+  }
+}
