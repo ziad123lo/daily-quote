@@ -1,0 +1,132 @@
+/* ---------- Tweak the look here ---------- */
+/* Colors are set per mood in script.js (MOODS). Fonts and sizes live here. */
+
+@property --bg  { syntax: "<color>"; inherits: true; initial-value: #1a1035; }
+@property --a   { syntax: "<color>"; inherits: true; initial-value: #ff5f8f; }
+@property --b   { syntax: "<color>"; inherits: true; initial-value: #6a4cff; }
+@property --c   { syntax: "<color>"; inherits: true; initial-value: #ffa86b; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #fff4ec; }
+
+:root {
+  --bg: #1a1035;
+  --a: #ff5f8f;
+  --b: #6a4cff;
+  --c: #ffa86b;
+  --ink: #fff4ec;
+
+  --font-quote: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  transition: --bg 1.4s ease, --a 1.4s ease, --b 1.4s ease, --c 1.4s ease, --ink 1.4s ease;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+}
+
+/* ---------- Background glow + grain ---------- */
+.glow { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+.glow i {
+  position: absolute;
+  width: 60vmax; height: 60vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .55;
+  animation: drift 28s ease-in-out infinite alternate;
+}
+.glow i:nth-child(1) { background: var(--a); top: -25vmax; left: -15vmax; }
+.glow i:nth-child(2) { background: var(--b); bottom: -30vmax; right: -20vmax; animation-duration: 34s; }
+.glow i:nth-child(3) { background: var(--c); width: 36vmax; height: 36vmax; top: 40%; left: 45%; opacity: .3; animation-duration: 40s; }
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(6vmax, -4vmax) scale(1.15); }
+}
+
+.grain {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Layout ---------- */
+main {
+  position: relative; z-index: 2;
+  min-height: 100vh; min-height: 100dvh;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.mark { font-family: var(--font-quote); font-weight: 700; font-size: 1.1rem; letter-spacing: -.01em; }
+.date { margin: 0; font-size: .95rem; opacity: .85; }
+.mood {
+  margin-left: .5rem; padding: .15rem .7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  font-size: .85rem;
+}
+
+/* ---------- The quote ---------- */
+.quote {
+  margin: 0; align-self: end;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.quote.out { opacity: 0; transform: translateY(10px); }
+
+blockquote {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-quote);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 7vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+/* long quotes get a smaller size automatically (see script.js) */
+blockquote.long { font-size: clamp(1.7rem, 5vw, 3.6rem); max-width: 30ch; }
+
+figcaption {
+  margin-top: 1.4rem;
+  font-size: 1.1rem;
+  display: flex; align-items: center; gap: .8rem;
+}
+figcaption::before { content: ""; width: 2.5rem; height: 2px; background: var(--c); }
+
+/* ---------- Buttons ---------- */
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+button {
+  font: 600 .95rem/1 var(--font-ui);
+  padding: .85rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .15s ease, background-color .2s ease;
+}
+button:active { transform: scale(.96); }
+.ghost { background: transparent; color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); }
+.ghost:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.solid { background: var(--c); color: var(--bg); border: 1px solid transparent; }
+.solid:hover { filter: brightness(1.08); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+footer { font-size: .85rem; opacity: .7; }
+
+@media (max-width: 520px) {
+  .controls button { flex: 1 1 calc(50% - .6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow i { animation: none; }
+  :root, .quote { transition: none; }
+}

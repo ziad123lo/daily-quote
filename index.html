@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Vibes</title>
+  <meta name="description" content="One quote a day, one mood at a time. Built at Hack Club's Vibes Workshop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <span class="mark">daily vibes</span>
+      <p class="date"><span id="date"></span> <span id="mood" class="mood"></span></p>
+    </header>
+
+    <figure class="quote" id="quote-box">
+      <blockquote id="quote"></blockquote>
+      <figcaption id="author"></figcaption>
+    </figure>
+
+    <nav class="controls" aria-label="Quote controls">
+      <button id="prev" class="ghost" aria-label="Previous day">Yesterday</button>
+      <button id="next" class="ghost" aria-label="Next day">Tomorrow</button>
+      <button id="random" class="solid">Another vibe</button>
+      <button id="copy" class="ghost" aria-live="polite">Copy quote</button>
+    </nav>
+
+    <footer>Made at Hack Club's Vibes Workshop</footer>
+  </main>
+
+  <!-- quotes.js = your quotes, script.js = the logic -->
+  <script src="quotes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
